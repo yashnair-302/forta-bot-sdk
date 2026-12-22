@@ -73,9 +73,9 @@ function hasHandlers(agentPath: string) {
   let hasAlertHandler = false;
   let hasHealthCheck = false;
 
-  let line;
-  while ((line = lineReader.next())) {
-    line = line.toString("ascii");
+  let buffer: Buffer | false;
+  while ((buffer = lineReader.next())) {
+    const line: string = buffer.toString("ascii");
     if (line.startsWith(`def ${HANDLE_TRANSACTION_METHOD_NAME}`)) {
       hasTransactionHandler = true;
     } else if (line.startsWith(`def ${HANDLE_BLOCK_METHOD_NAME}`)) {
